@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Princess, Assia | Forever Yours ❤️</title>
+    <!-- استدعاء الخطوط الفخمة والكلاسيكية من جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --burgundy-bg: #2b050c;         /* لون عنابي ملكي داكن وعميق جداً للخلفية */
+            --burgundy-card: rgba(74, 10, 21, 0.65); /* لون عنابي ملكي شفاف للبطاقات */
+            --primary-burgundy: #b388ff;   /* لون فاتح متناسق للنصوص الجانبية */
+            --light-pink: #fce4ec;         /* وردي ناعم جداً وقريب للأبيض للعناوين */
+            --gold-color: #ffd54f;         /* ذهبي متوهج للنجوم والتفاعل */
+            --white-star: #ffffff;         /* أبيض ناصع للنجوم */
+        }
+
+        body {
+            font-family: 'Lora', 'Segoe UI', serif; /* خط القراءة الأنيق */
+            background-color: var(--burgundy-bg);
+            color: var(--light-pink);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* الكانفاس المسؤول عن النجوم في كل مكان فوق العناصر */
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 999; 
+            pointer-events: none; 
+        }
+
+        header {
+            padding: 60px 20px;
+            background: rgba(43, 5, 12, 0.8);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid var(--gold-color);
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .crown {
+            font-size: 3rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', 'Times New Roman', serif; /* خط العناوين الملكي الجميل */
+            font-weight: 700;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 3rem;
+            margin: 10px 0;
+            text-shadow: 0 0 15px rgba(255, 213, 79, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        h2 {
+            color: var(--gold-color);
+            font-size: 2.2rem;
+            margin-top: 40px;
+            border-bottom: 2px dashed var(--gold-color);
+            display: inline-block;
+            padding-bottom: 5px;
+            text-shadow: 0 0 10px rgba(255, 213, 79, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        h3 {
+            color: var(--gold-color);
+            font-size: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10; 
+        }
+
+        .intro, .section, .promise {
+            background: var(--burgundy-card);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s ease, border 0.3s ease;
+        }
+
+        .intro:hover, .section:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-color);
+        }
+
+        .timeline-item {
+            text-align: left;
+            border-left: 3px solid var(--gold-color);
+            padding-left: 20px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '⭐';
+            position: absolute;
+            left: -11px;
+            top: 4px;
+            font-size: 0.8rem;
+        }
+
+        .date {
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            color: var(--gold-color);
+            font-size: 1.2rem;
+        }
+
+        .feature-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border-top: 3px solid var(--gold-color);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        /* كرت الكيكة التفاعلي */
+        .cake-card {
+            background: linear-gradient(135deg, #4a0a15 0%, #2b050c 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(255, 213, 79, 0.15);
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--gold-color);
+        }
+
+        .cake-emoji {
+            font-size: 4rem;
+            transition: transform 0.3s ease;
+        }
+
+        .cake-card:active .cake-emoji {
+            transform: scale(0.9);
+        }
+
+        .wish-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-top: 15px;
+            color: var(--gold-color);
+            animation: pulse 2s infinite;
+            text-shadow: 0 0 10px var(--gold-color);
+        }
+
+        .promise {
+            background: linear-gradient(135deg, rgba(74, 10, 21, 0.8), rgba(43, 5, 12, 0.8));
+            border: 2px solid var(--gold-color);
+            box-shadow: 0 0 25px rgba(255, 213, 79, 0.2);
+        }
+
+        .love-declaration {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 20px 0;
+            text-shadow: 0 0 15px #ff4d6d, 0 0 5px #ffffff;
+            animation: pulse 1.5s infinite;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 30px;
+            font-size: 0.9rem;
+            color: var(--light-pink);
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+            100% { opacity: 0.8; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- طبقة النجوم المتفاعلة في كل مكان -->
+    <canvas id="starfield"></canvas>
+
+    <header>
+        <div class="crown">👑</div>
+        <h1>For My Princess, Assia</h1>
+        <p style="max-width: 600px; margin: 0 auto; color: var(--light-pink); opacity: 0.9; font-style: italic;">
+            This is a special page for the queen of today. You are beautiful, and you make the world a better place.
+        </p>
+    </header>
+
+    <div class="container">
+        
+        <div class="intro">
+            <p style="font-weight: bold; color: var(--gold-color); font-size: 1.2rem;">We celebrate a wonderful person today! ✨</p>
+            <h3>To a Very Special Person...</h3>
+            <p style="opacity: 0.9;">Some people enter our lives and make everything happy. You came like a beautiful summer day and made everything wonderful. This page is for you, your beautiful life, and your great future.</p>
+        </div>
+
+        <h2>📖 Her Beautiful Life Journey</h2>
+        <div class="section">
+            <div class="timeline-item">
+                <div class="date">June 5th, 2008 - A Beautiful Baby is Born</div>
+                <p>On this beautiful summer day, Assia was born. From her first day, she brought a new light to the world. This was the start of a wonderful story filled with joy and happiness.</p>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="date">The Happy Childhood Years</div>
+                <p>When she was a little girl, Assia was very active and always wanted to learn. Her beautiful smile and happy laugh made everyone around her very glad. She grew up loving the world and became the amazing person she is today.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="date">Growing Up with Grace</div>
+                <p>When life was difficult, Assia was always strong and kind. She grew into a smart young woman. She does not fear problems; she uses them to learn and become better every day.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="date">A Story of Success</div>
+                <p>Assia is always a very special person. Her good work, her kindness, and her smart choices help her every day. Everyone who knows her feels happy and learns from her quiet strength.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="date">The Present & The Future - A New Chapter</div>
+                <p>Today, she blows out another candle on her cake and starts a new year. This special day is the start of a very exciting time. Her next years will be the most beautiful ones.</p>
+            </div>
+        </div>
+
+        <h2>✨ The Story of Her Beauty</h2>
+        <p style="color: var(--light-pink); opacity: 0.8; margin-bottom: 20px; font-style: italic;">Assia is beautiful on the outside, and she has a wonderful heart too...</p>
+        
+        <div class="feature-box">
+            <div class="feature">
+                <h3>️ Her Beautiful Eyes</h3>
+                <p>Her eyes are very kind and warm. Looking into her eyes feels like looking at a beautiful and calm starry night sky.</p>
+            </div>
+            <div class="feature">
+                <h3> Her Lovely Hair</h3>
+                <p>Her hair is very soft, clean, and beautiful. It matches her face perfectly, like a good frame on a beautiful picture.</p>
+            </div>
+            <div class="feature">
+                <h3> Her Bright Smile</h3>
+                <p>Her smile can make any sad room happy. It is very honest and bright because she has a very kind heart.</p>
+            </div>
+            <div class="feature">
+                <h3> Her Great Presence</h3>
+                <p>Assia is polite and modest. Everyone who meets her remembers her easily because she is unforgettable and very kind.</p>
+            </div>
+        </div>
+
+        <h2>🎁 The Best Birthday Gift</h2>
+        <div class="section">
+            <p>This gift is not just a regular object. It shows how much I love you and how important you are in my heart. You deserve the best things. I give you this with love, respect, and joy.</p>
+            
+            <div class="cake-card" onclick="blowCandles()">
+                <div class="cake-emoji" id="cake">🎂🕯️</div>
+                <div class="wish-text" id="wish-prompt">Make a Wish, Assia ✨</div>
+                <p style="font-size: 0.9rem; margin-top: 5px; opacity: 0.8;">Click here to blow out the candles!</p>
+            </div>
+        </div>
+
+        <h2> A Promise From My Heart</h2>
+        <div class="promise">
+            <p>Assia, on this very important and beautiful day, I want to tell you a true story from my heart:</p>
+            <div class="love-declaration">I love you so much! </div>
+            <p>You make me happy and you help me every day. You are the best thing in my life. My biggest wish is to stay with you always. I want to walk with you through all the years, laugh with you, help you with your dreams, and live happily by your side.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        Made with love for Assia on her birthday 🎈 2026
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+
+        let stars = [];
+        const numStars = 130; 
+        let mouse = { x: null, y: null };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        window.addEventListener('mousemove', function(e) {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('mouseout', function() {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.5; 
+                this.baseAlpha = Math.random() * 0.6 + 0.4; 
+                this.alpha = this.baseAlpha;
+                this.speed = Math.random() * 0.03 + 0.01; 
+                this.color = Math.random() > 0.4 ? '#ffffff' : '#ffd54f'; 
+            }
+
+            update() {
+                this.alpha += this.speed;
+                if (this.alpha > 1 || this.alpha < 0.2) {
+                    this.speed = -this.speed; 
+                }
+
+                if (mouse.x && mouse.y) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 80) {
+                        this.x -= dx * 0.02;
+                        this.y -= dy * 0.02;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < numStars; i++) {
+                stars.push(new Star());
+            }
+        }
+        initStars();
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(star => {
+                star.update();
+                star.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        function blowCandles() {
+            const cake = document.getElementById('cake');
+            const prompt = document.getElementById('wish-prompt');
+            
+            cake.innerHTML = "";
+            prompt.innerHTML = "May all your beautiful dreams come true tonight! 🌟";
+            prompt.style.color = "#ffd54f"; 
+            
+            cake.style.transform = "scale(1.2)";
+            setTimeout(() => {
+                cake.style.transform = "scale(1)";
+            }, 300);
+
+            for (let i = 0; i < 45; i++) {
+                let s = new Star();
+                s.color = '#ffd54f';
+                s.size = Math.random() * 4 + 2;
+                stars.push(s);
+            }
+        }
+    </script>
+</body>
+</html>
